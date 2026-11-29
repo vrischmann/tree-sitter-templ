@@ -9,7 +9,7 @@
   "dependencies": {
     "node-addon-api": "^8.9.2",
     "node-gyp-build": "^4.8.4",
-    "tree-sitter-go": "^0.25.0"
+    "tree-sitter-go": "^0.27.0"
   },
   "peerDependencies": {
     "tree-sitter": "^0.25.0"
@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "prebuildify": "^6.0.1",
-    "tree-sitter-cli": "^0.26.12"
+    "tree-sitter-cli": "^0.27.2"
   },
   "files": [
     "grammar.js",
