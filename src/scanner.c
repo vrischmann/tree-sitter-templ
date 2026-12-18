@@ -54,19 +54,24 @@ static bool lookahead_buffer_find_keyword(LookaheadBuffer *buffer,
                                           TSLexer *lexer, const char *str) {
   size_t length = strlen(str);
 
-  // First look in the buffer
-  for (size_t i = 0; i < buffer->write_pos && i < length; i++) {
+  // Compare buffered bytes against the keyword prefix. Never mutate `length`.
+  size_t buffered = buffer->write_pos < length ? buffer->write_pos : length;
+  for (size_t i = 0; i < buffered; i++) {
     if (buffer->buf[i] != str[i]) {
       return false;
     }
-
-    length--;
   }
 
-  const char *str_remaining = &str[buffer->write_pos];
+  // The buffer already holds the full keyword.
+  if (buffered == length) {
+    return true;
+  }
 
-  // Otherwise fetch data from the lexer
-  for (size_t i = 0; i < length; i++) {
+  // Fetch the remaining bytes from the lexer stream.
+  const char *str_remaining = &str[buffered];
+  size_t remaining = length - buffered;
+
+  for (size_t i = 0; i < remaining; i++) {
     if (lexer->eof(lexer) || lexer->lookahead != str_remaining[i]) {
       return false;
     }
