@@ -1236,3 +1236,199 @@ templ Foo() {
           index: (call_expression
             function: (identifier)
             arguments: (argument_list)))))))
+
+====
+XHTML doctype
+====
+
+package main
+
+templ Foo() {
+  <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+  <html></html>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (element
+        (doctype))
+      (element
+        (tag_start
+          name: (element_identifier))
+        (tag_end
+          name: (element_identifier))))))
+
+====
+HTML comment with odd trailing dashes
+====
+
+package main
+
+templ Foo() {
+  <!-- foo --->
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (element_comment))))
+
+====
+HTML comment with dashes in content
+====
+
+package main
+
+templ Foo() {
+  <!-- foo -- bar -->
+  <!-- foo - bar -->
+  <!---->
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (element_comment)
+      (element_comment)
+      (element_comment))))
+
+====
+Inline component import in text
+====
+
+package main
+
+templ Foo() {
+  <p>Label: @icon()</p>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (element
+        (tag_start
+          name: (element_identifier))
+        (element_text)
+        (component_import
+          name: (component_identifier)
+          arguments: (argument_list))
+        (tag_end
+          name: (element_identifier))))))
+
+====
+Inline component import with surrounding text
+====
+
+package main
+
+templ Foo() {
+  <p>Before @icon() after</p>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (element
+        (tag_start
+          name: (element_identifier))
+        (element_text)
+        (component_import
+          name: (component_identifier)
+          arguments: (argument_list))
+        (element_text)
+        (tag_end
+          name: (element_identifier))))))
+
+====
+At sign in text without preceding whitespace
+====
+
+package main
+
+templ Foo() {
+  <p>user@example.com</p>
+  <p>Hello@icon()</p>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (element
+        (tag_start
+          name: (element_identifier))
+        (element_text)
+        (tag_end
+          name: (element_identifier)))
+      (element
+        (tag_start
+          name: (element_identifier))
+        (element_text)
+        (tag_end
+          name: (element_identifier))))))
+
+====
+Ellipsis after inline component import
+====
+
+package main
+
+templ Foo() {
+  <p>Loading @icon()...</p>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (element
+        (tag_start
+          name: (element_identifier))
+        (element_text)
+        (component_import
+          name: (component_identifier)
+          arguments: (argument_list))
+        (element_text)
+        (tag_end
+          name: (element_identifier))))))

@@ -420,3 +420,64 @@ templ Foo() {
           name: (element_identifier))
         (tag_end
           name: (element_identifier))))))
+
+====
+CSS declaration with receiver
+====
+
+package main
+
+type Style struct{}
+
+css (s *Style) primary() {
+  color: red;
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (type_declaration
+    (type_spec
+      name: (type_identifier)
+      type: (struct_type
+        (field_declaration_list))))
+  (css_declaration
+    receiver: (parameter_list
+      (parameter_declaration
+        name: (identifier)
+        type: (pointer_type
+          (type_identifier))))
+    name: (css_identifier)
+    (parameter_list)
+    (css_property
+      name: (css_property_name)
+      value: (css_property_value))))
+
+====
+CSS declaration with type parameters
+====
+
+package main
+
+css Generic[T any]() {
+  color: blue;
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (css_declaration
+    name: (css_identifier)
+    type_parameters: (type_parameter_list
+      (type_parameter_declaration
+        name: (identifier)
+        type: (type_constraint
+          (type_identifier))))
+    (parameter_list)
+    (css_property
+      name: (css_property_name)
+      value: (css_property_value))))
