@@ -219,6 +219,7 @@ static bool scan_element_text(Scanner *scanner, TSLexer *lexer,
 
   bool has_marked = false;
   size_t count = 0;
+  bool prev_was_space = false;
 
   if (lexer->eof(lexer)) {
     return false;
@@ -227,9 +228,34 @@ static bool scan_element_text(Scanner *scanner, TSLexer *lexer,
   // Stateless: decline if the chunk would start with import-continuation
   // punctuation, so the grammar can parse it as part of a component_import
   // (argument list, selector, index) or as a low-precedence punctuation token.
+  // Exception: "..." (ellipsis) is scanned as text, since it commonly follows
+  // an inline component import (e.g. "Loading @icon()..."). Without this
+  // exception the grammar would try to parse the first '.' as a selector.
   {
     int la = lexer->lookahead;
     if (la == '.' || la == '(' || la == ')' || la == '[' || la == ']') {
+      if (la == '.') {
+        // Check for ellipsis "...". We advance to check; if it turns out
+        // not to be "..." we return false, which causes tree-sitter to
+        // reset the lexer position (no other scanner is valid for '.'
+        // input, so scan() returns false).
+        lexer->advance(lexer, false);
+        if (lexer->eof(lexer) || lexer->lookahead != '.') {
+          return false;
+        }
+        lexer->advance(lexer, false);
+        if (lexer->eof(lexer) || lexer->lookahead != '.') {
+          return false;
+        }
+        // Confirmed "...". Consume the third dot and mark the token end.
+        // count is set to 3 so the token spans the ellipsis. Then fall
+        // through to scan any remaining text after it.
+        lexer->advance(lexer, false);
+        lexer->mark_end(lexer);
+        count = 3;
+        prev_was_space = false; // last char was '.', not a space
+        goto scan_stream;
+      }
       return false;
     }
   }
@@ -267,15 +293,15 @@ static bool scan_element_text(Scanner *scanner, TSLexer *lexer,
   // There's no need for backtracking here since we only need a single character
   // lookahead.
 
-  // Track whether the previous character was a space or tab, so we can
-  // detect an inline component import (@ preceded by whitespace) and stop
-  // the text chunk before it.
-  bool prev_was_space = false;
+  // Update prev_was_space based on the last buffered character, so we can
+  // detect an inline component import (@ preceded by whitespace) at the
+  // buffer/stream boundary.
   if (buffer.write_pos > 0) {
     int last = buffer.buf[buffer.write_pos - 1];
     prev_was_space = (last == ' ' || last == '\t');
   }
 
+scan_stream:
   while (!lexer->eof(lexer)) {
     if (is_element_text_terminator(lexer->lookahead)) {
       goto done;
