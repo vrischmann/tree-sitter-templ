@@ -418,10 +418,7 @@ module.exports = grammar(GO, {
             '<!',
             // Case insensitive "doctype"
             /[Dd][Oo][Cc][Tt][Yy][Pp][Ee]/,
-            choice(
-                'html',
-                'HTML PUBLIC "http://www.w3.org/TR/html4/loose.dtd"',
-            ),
+            /[^<>]+/,
             '>'
         ),
 
@@ -590,7 +587,9 @@ module.exports = grammar(GO, {
 
         css_declaration: $ => seq(
             'css',
+            optional(field('receiver', $.parameter_list)),
             field('name', $._css_identifier),
+            optional(field('type_parameters', $.type_parameter_list)),
             $.parameter_list,
             $._css_block,
         ),
@@ -690,7 +689,7 @@ module.exports = grammar(GO, {
         script_tag_start: $ => seq(
             '<',
             field('name', 'script'),
-            repeat($.attribute),
+            repeat($._attribute),
             '>',
         ),
         script_tag_end: $ => seq(
@@ -701,7 +700,7 @@ module.exports = grammar(GO, {
         self_closing_script_tag: $ => seq(
             '<',
             field('name', 'script'),
-            repeat($.attribute),
+            repeat($._attribute),
             '/>',
         ),
 

@@ -8196,17 +8196,8 @@
           "value": "[Dd][Oo][Cc][Tt][Yy][Pp][Ee]"
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "html"
-            },
-            {
-              "type": "STRING",
-              "value": "HTML PUBLIC \"http://www.w3.org/TR/html4/loose.dtd\""
-            }
-          ]
+          "type": "PATTERN",
+          "value": "[^<>]+"
         },
         {
           "type": "STRING",
@@ -8595,12 +8586,44 @@
           "value": "css"
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "receiver",
+              "content": {
+                "type": "SYMBOL",
+                "name": "parameter_list"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "FIELD",
           "name": "name",
           "content": {
             "type": "SYMBOL",
             "name": "_css_identifier"
           }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "type_parameters",
+              "content": {
+                "type": "SYMBOL",
+                "name": "type_parameter_list"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "SYMBOL",
@@ -8951,7 +8974,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "attribute"
+            "name": "_attribute"
           }
         },
         {
@@ -8996,7 +9019,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "attribute"
+            "name": "_attribute"
           }
         },
         {
