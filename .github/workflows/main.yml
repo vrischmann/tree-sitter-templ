@@ -20,7 +20,7 @@ jobs:
       - name: Set up tree-sitter
         uses: tree-sitter/setup-action/cli@v2
         with:
-          tree-sitter-ref: v0.26.11
+          tree-sitter-ref: v0.27.2
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
         with:

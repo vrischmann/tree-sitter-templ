@@ -5,81 +5,62 @@
   "word": "identifier",
   "rules": {
     "source_file": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
+      "type": "REPEAT",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SEQ",
             "members": [
               {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_statement"
-                  },
-                  {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "PATTERN",
-                        "value": "\\n"
-                      },
-                      {
-                        "type": "STRING",
-                        "value": ";"
-                      },
-                      {
-                        "type": "STRING",
-                        "value": "\u0000"
-                      }
-                    ]
-                  }
-                ]
+                "type": "SYMBOL",
+                "name": "_statement"
               },
               {
-                "type": "SEQ",
+                "type": "CHOICE",
                 "members": [
                   {
-                    "type": "SYMBOL",
-                    "name": "_top_level_declaration"
+                    "type": "PATTERN",
+                    "value": "\\n"
                   },
                   {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "PATTERN",
-                        "value": "\\n"
-                      },
-                      {
-                        "type": "STRING",
-                        "value": ";"
-                      },
-                      {
-                        "type": "STRING",
-                        "value": "\u0000"
-                      }
-                    ]
+                    "type": "STRING",
+                    "value": ";"
+                  },
+                  {
+                    "type": "EOF"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_top_level_declaration"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "\\n"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": ";"
+                  },
+                  {
+                    "type": "EOF"
                   }
                 ]
               }
             ]
           }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_top_level_declaration"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
+        ]
+      }
     },
     "_top_level_declaration": {
       "type": "CHOICE",
@@ -238,8 +219,7 @@
                             "value": ";"
                           },
                           {
-                            "type": "STRING",
-                            "value": "\u0000"
+                            "type": "EOF"
                           }
                         ]
                       },
@@ -265,8 +245,7 @@
                           "value": ";"
                         },
                         {
-                          "type": "STRING",
-                          "value": "\u0000"
+                          "type": "EOF"
                         }
                       ]
                     },
@@ -347,8 +326,7 @@
                             "value": ";"
                           },
                           {
-                            "type": "STRING",
-                            "value": "\u0000"
+                            "type": "EOF"
                           }
                         ]
                       }
@@ -592,8 +570,7 @@
                     "value": ";"
                   },
                   {
-                    "type": "STRING",
-                    "value": "\u0000"
+                    "type": "EOF"
                   }
                 ]
               }
@@ -1149,8 +1126,7 @@
                                     "value": ";"
                                   },
                                   {
-                                    "type": "STRING",
-                                    "value": "\u0000"
+                                    "type": "EOF"
                                   }
                                 ]
                               },
@@ -1185,8 +1161,7 @@
                                   "value": ";"
                                 },
                                 {
-                                  "type": "STRING",
-                                  "value": "\u0000"
+                                  "type": "EOF"
                                 }
                               ]
                             },
@@ -1646,8 +1621,7 @@
                             "value": ";"
                           },
                           {
-                            "type": "STRING",
-                            "value": "\u0000"
+                            "type": "EOF"
                           }
                         ]
                       },
@@ -1673,8 +1647,7 @@
                           "value": ";"
                         },
                         {
-                          "type": "STRING",
-                          "value": "\u0000"
+                          "type": "EOF"
                         }
                       ]
                     },
@@ -1844,8 +1817,7 @@
                             "value": ";"
                           },
                           {
-                            "type": "STRING",
-                            "value": "\u0000"
+                            "type": "EOF"
                           }
                         ]
                       },
@@ -1871,8 +1843,7 @@
                           "value": ";"
                         },
                         {
-                          "type": "STRING",
-                          "value": "\u0000"
+                          "type": "EOF"
                         }
                       ]
                     },
@@ -2185,8 +2156,7 @@
                         "value": ";"
                       },
                       {
-                        "type": "STRING",
-                        "value": "\u0000"
+                        "type": "EOF"
                       }
                     ]
                   },
@@ -2215,8 +2185,7 @@
                           "value": ";"
                         },
                         {
-                          "type": "STRING",
-                          "value": "\u0000"
+                          "type": "EOF"
                         }
                       ]
                     },
@@ -9343,7 +9312,6 @@
   ],
   "supertypes": [
     "_expression",
-    "_type",
     "_simple_type",
     "_statement",
     "_simple_statement"
