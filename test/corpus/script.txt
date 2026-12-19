@@ -209,3 +209,36 @@ templ Foobar() {
         (self_closing_script_tag
           (spread_attributes
             name: (identifier)))))))
+
+===
+Script with Go expression interpolation
+===
+
+package main
+
+templ body(msg string) {
+  <script>
+    const message = "Your message: {{ msg }}";
+    alert(message);
+  </script>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list
+      (parameter_declaration
+        name: (identifier)
+        type: (type_identifier)))
+    (component_block
+      (script_element
+        (script_tag_start)
+        (script_element_text)
+        (script_go_expression
+          (identifier))
+        (script_element_text)
+        (script_tag_end)))))

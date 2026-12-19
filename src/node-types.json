@@ -3022,6 +3022,10 @@
           "named": true
         },
         {
+          "type": "script_go_expression",
+          "named": true
+        },
+        {
           "type": "script_tag_end",
           "named": true
         },
@@ -3040,6 +3044,21 @@
     "type": "script_element_text",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "script_go_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "_expression",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "script_tag_end",
