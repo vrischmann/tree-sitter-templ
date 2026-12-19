@@ -8891,16 +8891,20 @@
               "name": "script_tag_start"
             },
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "script_element_text"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
+              "type": "REPEAT",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "script_go_expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "script_element_text"
+                  }
+                ]
+              }
             },
             {
               "type": "SYMBOL",
@@ -8915,20 +8919,49 @@
       ]
     },
     "script_element_text": {
-      "type": "REPEAT1",
+      "type": "PREC_RIGHT",
+      "value": 0,
       "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "PATTERN",
-            "value": "[^<]+"
-          },
-          {
-            "type": "PATTERN",
-            "value": "<[^/]"
-          }
-        ]
+        "type": "REPEAT1",
+        "content": {
+          "type": "SYMBOL",
+          "name": "_script_element_text_chunk"
+        }
       }
+    },
+    "_script_element_text_chunk": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "[^<{]+"
+        },
+        {
+          "type": "PATTERN",
+          "value": "\\{[^{]"
+        },
+        {
+          "type": "PATTERN",
+          "value": "<[^/]"
+        }
+      ]
+    },
+    "script_go_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{{"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_expression"
+        },
+        {
+          "type": "STRING",
+          "value": "}}"
+        }
+      ]
     },
     "script_tag_start": {
       "type": "SEQ",

@@ -643,26 +643,47 @@ module.exports = grammar(GO, {
         script_element: $ => choice(
             seq(
                 $.script_tag_start,
-                optional($.script_element_text),
+                repeat(choice(
+                    $.script_go_expression,
+                    $.script_element_text,
+                )),
                 $.script_tag_end,
             ),
             $.self_closing_script_tag,
         ),
+
         // Rule to capture the text content *between* <script> and </script> tags.
-        // Requires at least one character to be present.
+        // Groups consecutive text chunks into a single node. Stops at '{{' so
+        // that Go expression interpolations can be parsed as separate
+        // script_go_expression nodes.
         // Example: In `<script> alert('Hi'); </script>`, this matches ` alert('Hi'); `
-        script_element_text: $ => repeat1(
-            choice(
-                // Option A: Match one or more characters that are NOT '<'.
-                // Consumes text chunks (including newlines) until a '<' is encountered.
-                /[^<]+/,
-                // Option B: Match '<' *only if* it's followed by a character that is NOT '/'.
-                // Allows '<' within the script content but prevents matching the start
-                // of the closing tag '</script>'. Fails when '</' is seen.
-                /<[^/]/
-            )
-            // The repetition stops just before '</script>' because neither choice A nor B
-            // can match that sequence.
+        script_element_text: $ => prec.right(repeat1($._script_element_text_chunk)),
+
+        // A single chunk of script element text. Three cases:
+        // A: characters that are NOT '<' or '{'
+        // B: a single '{' NOT followed by another '{' (allows JS function bodies
+        //    and object literals while preventing '{{' from being consumed)
+        // C: '<' NOT followed by '/' (allows '<' in JS but stops at '</script>')
+        _script_element_text_chunk: $ => choice(
+            /[^<{]+/,
+            /\{[^{]/,
+            /<[^/]/,
+        ),
+
+        // This matches a Go expression interpolation inside a <script> element.
+        //
+        // Example:
+        //
+        //   <script>
+        //     const message = "Your message: {{ msg }}";
+        //   </script>
+        //
+        // The {{ expr }} syntax is how templ injects dynamic Go values into
+        // inline scripts. See parser/v2/scriptparser.go in the templ repo.
+        script_go_expression: $ => seq(
+            '{{',
+            $._expression,
+            '}}',
         ),
         script_tag_start: $ => seq(
             '<',
