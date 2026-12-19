@@ -130,3 +130,82 @@ templ Foobar() {
             name: (attribute_name)
             value: (quoted_attribute_value
               (attribute_value))))))))
+
+===
+Script tag with spread attributes
+===
+
+package main
+
+templ Foobar() {
+  <script { attrs... }>ok</script>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (script_element
+        (script_tag_start
+          (spread_attributes
+            name: (identifier)))
+        (script_element_text)
+        (script_tag_end)))))
+
+===
+Script tag with conditional attributes
+===
+
+package main
+
+templ Foobar() {
+  <script if cond { defer }>ok</script>
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (script_element
+        (script_tag_start
+          (conditional_attribute_if_statement
+            condition: (identifier)
+            consequence: (conditional_attribute_block
+              (attribute
+                name: (attribute_name)))))
+        (script_element_text)
+        (script_tag_end)))))
+
+===
+Self closing script tag with spread attributes
+===
+
+package main
+
+templ Foobar() {
+  <script { attrs... } />
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (component_declaration
+    name: (component_identifier)
+    (parameter_list)
+    (component_block
+      (script_element
+        (self_closing_script_tag
+          (spread_attributes
+            name: (identifier)))))))

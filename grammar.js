@@ -10,6 +10,7 @@ module.exports = grammar(GO, {
     externals: $ => [
         $._switch_element_text_chunk,
         $._element_text_chunk,
+        $._element_comment,
     ],
 
     conflicts: ($, original) => [
@@ -119,36 +120,13 @@ module.exports = grammar(GO, {
 
 
         // This matches an entire HTML comment, including its content.
+        // Scanned externally so that "-->" detection handles arbitrary
+        // dash runs correctly (e.g. <!-- foo --->).
         //
         // Example:
         //
         //    <!-- This is a comment -->
-        element_comment: $ => seq(
-            '<!--',
-            repeat(
-                choice(
-                    // Option A: Match one or more characters that are NOT hyphens '-'.
-                    // Consumes chunks of text, including newlines, up until a hyphen is encountered.
-                    /[^-]+/,
-                    // Option B: Match a hyphen '-' followed immediately by
-                    // any single character that is NOT a closing angle bracket '>'.
-                    // This rule allows hyphens within the comment content,
-                    // as long as they are not part of the closing '-->' sequence.
-                    // For example, it matches '-- ' or '-a' but will fail to match
-                    // the '-' if the next character is '>'.
-                    /-[^>]/
-                )
-                // The 'repeat' means the parser will repeatedly try 'Option A' then 'Option B'
-                // to consume as much content as possible. It stops when it encounters
-                // the sequence '-->' because:
-                // - Option A `/[^-]+/` fails immediately (sees '-').
-                // - Option B `/-[^>]/` consumes the first '-', looks at the second '-',
-                //   consumes it (since '-' is not '>'), then looks at '>'. Now `/-[^>]/` fails
-                //   because the character following the hyphen *is* '>'.
-                // Since neither choice matches, the 'repeat' block finishes.
-            ),
-            '-->'
-        ),
+        element_comment: $ => $._element_comment,
 
         // This matches an if statement in a component block.
         //
@@ -418,10 +396,7 @@ module.exports = grammar(GO, {
             '<!',
             // Case insensitive "doctype"
             /[Dd][Oo][Cc][Tt][Yy][Pp][Ee]/,
-            choice(
-                'html',
-                'HTML PUBLIC "http://www.w3.org/TR/html4/loose.dtd"',
-            ),
+            /[^<>]+/,
             '>'
         ),
 
@@ -590,7 +565,9 @@ module.exports = grammar(GO, {
 
         css_declaration: $ => seq(
             'css',
+            optional(field('receiver', $.parameter_list)),
             field('name', $._css_identifier),
+            optional(field('type_parameters', $.type_parameter_list)),
             $.parameter_list,
             $._css_block,
         ),
@@ -690,7 +667,7 @@ module.exports = grammar(GO, {
         script_tag_start: $ => seq(
             '<',
             field('name', 'script'),
-            repeat($.attribute),
+            repeat($._attribute),
             '>',
         ),
         script_tag_end: $ => seq(
@@ -701,7 +678,7 @@ module.exports = grammar(GO, {
         self_closing_script_tag: $ => seq(
             '<',
             field('name', 'script'),
-            repeat($.attribute),
+            repeat($._attribute),
             '/>',
         ),
 

@@ -1573,6 +1573,26 @@
             "named": true
           }
         ]
+      },
+      "receiver": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "parameter_list",
+            "named": true
+          }
+        ]
+      },
+      "type_parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_parameter_list",
+            "named": true
+          }
+        ]
       }
     },
     "children": {
@@ -3048,6 +3068,14 @@
         {
           "type": "attribute",
           "named": true
+        },
+        {
+          "type": "conditional_attribute_if_statement",
+          "named": true
+        },
+        {
+          "type": "spread_attributes",
+          "named": true
         }
       ]
     }
@@ -3118,6 +3146,14 @@
       "types": [
         {
           "type": "attribute",
+          "named": true
+        },
+        {
+          "type": "conditional_attribute_if_statement",
+          "named": true
+        },
+        {
+          "type": "spread_attributes",
           "named": true
         }
       ]
@@ -4117,10 +4153,6 @@
     "named": false
   },
   {
-    "type": "-->",
-    "named": false
-  },
-  {
     "type": "-=",
     "named": false
   },
@@ -4162,10 +4194,6 @@
   },
   {
     "type": "<!",
-    "named": false
-  },
-  {
-    "type": "<!--",
     "named": false
   },
   {
@@ -4218,10 +4246,6 @@
   },
   {
     "type": "@",
-    "named": false
-  },
-  {
-    "type": "HTML PUBLIC \"http://www.w3.org/TR/html4/loose.dtd\"",
     "named": false
   },
   {
@@ -4379,10 +4403,6 @@
   },
   {
     "type": "hr",
-    "named": false
-  },
-  {
-    "type": "html",
     "named": false
   },
   {
